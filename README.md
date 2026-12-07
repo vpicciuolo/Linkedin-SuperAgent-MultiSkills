@@ -34,13 +34,26 @@
 
 ## Navigation
 
-[Quick start](#quick-start) · [Problems solved](#problems-solved) · [Examples](#examples) · [Why use it](#why-use-it) · [How it works](#how-it-works) · [26 skills](#skills) · [Install everywhere](#install-everywhere) · [Operating modes](#operating-modes) · [Local worker](#local-worker) · [Safety](#safety) · [Support](#support)
+[What's new](#release-highlights) · [Quick start](#quick-start) · [Problems solved](#problems-solved) · [Examples](#examples) · [Why use it](#why-use-it) · [How it works](#how-it-works) · [26 skills](#skills) · [Install everywhere](#install-everywhere) · [Operating modes](#operating-modes) · [Local worker](#local-worker) · [Safety](#safety) · [Support](#support)
 
 > [!IMPORTANT]
 > This repository is a free, open-source component of [OYYO ONE AI](https://oyyo.one). It is separate from the proprietary OYYO platform and is not affiliated with or endorsed by LinkedIn.
 
 > [!WARNING]
 > Automated LinkedIn profile management may violate LinkedIn's User Agreement or Professional Community Policies. Automatic mode is optional and is used entirely at your own risk. Manual mode is the default. You remain responsible for every action taken on your account.
+
+<a id="release-highlights"></a>
+
+## What's new in v2.3.0 · 7 December 2026
+
+This [release](https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills/releases/tag/v2.3.0) brings the pack to **26 skills**. It adds two workflows for turning project work into LinkedIn contributions.
+
+- **[GitHub to LinkedIn](plugins/linkedin-superagent-multiskills/skills/github-to-linkedin/SKILL.md)** checks a repository’s code, tests and your contribution before drafting a project post.
+- **[LinkedIn Groups](plugins/linkedin-superagent-multiskills/skills/linkedin-groups/SKILL.md)** checks group rules and tracks whether a submission is awaiting moderation or has appeared publicly.
+
+To compare organic posts at the same age, start with the [observation CSV](plugins/linkedin-superagent-multiskills/skills/linkedin-analytics/assets/reach-observations.csv) and follow the [feed distribution guide](plugins/linkedin-superagent-multiskills/skills/oyyo-linkedin/references/feed-distribution.md). The [changelog](CHANGELOG.md) also covers offline installation, draft checks and a Windows time zone fix.
+
+Writing for X too? [X SuperAgent MultiSkills v1.0.0](https://github.com/vpicciuolo/X-SuperAgent-MultiSkills/releases/tag/v1.0.0) includes 14 skills for posts, threads, replies and analytics under the same MIT license. Publishing on X is manual.
 
 <a id="quick-start"></a>
 
@@ -554,6 +567,8 @@ Relevant users include founders, executives, creators, consultants, marketers, s
 | [OYYO SDK](https://github.com/vpicciuolo/oyyo-sdk) | Public integration contracts, schemas and client primitives |
 | [OYYO Models](https://github.com/vpicciuolo/oyyo-models) | Public model metadata, compatibility profiles and model cards |
 | [HORNO Network](https://horno.net) | The wider HORNO product and community ecosystem |
+| [X SuperAgent MultiSkills](https://github.com/vpicciuolo/X-SuperAgent-MultiSkills) | Draft and review X posts, threads and replies, then analyze CSV exports |
+| [AI Best Model Route](https://github.com/vpicciuolo/Ai-Best-Model-Route) | Route OpenAI-compatible requests by capability, privacy, cost and latency |
 | [URL Intelligence Agent](https://github.com/vpicciuolo/url-intelligence-agent) | Evidence-first URL, entity, SEO, technology and web intelligence |
 | [URL Metadata & Social Profile Fetcher](https://github.com/vpicciuolo/url-metadata-social-fetcher) | Lightweight URL metadata and public social-profile extraction |
 | [BeHot](https://behot.now) | Discovery and community platform |
