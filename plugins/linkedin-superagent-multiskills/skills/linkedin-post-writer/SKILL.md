@@ -3,11 +3,18 @@ name: linkedin-post-writer
 description: Draft, revise, or review a LinkedIn feed post in the user's voice. Use for text posts, post ideas, launch posts, founder updates, educational posts, opinions, stories, offers, or a pasted draft that needs improvement.
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   copyright: "VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD"
 ---
 
 # LinkedIn post writer
+
+For a post intended to reach people outside the author's network, apply the
+[cold-reader review](../oyyo-linkedin/references/feed-distribution.md). State
+which professional decision a stranger can make after reading. Give that reader
+one worked example or inspectable piece of evidence before introducing the
+company. If this is a trial, preserve the agreed comparison variable and record
+the audience, CTA, visibility and planned observation age with the draft.
 
 Read `../../references/session-and-safety.md` and
 `../../references/content-system.md`. Use the approved voice profile and

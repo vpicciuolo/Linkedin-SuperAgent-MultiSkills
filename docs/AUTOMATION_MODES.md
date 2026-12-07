@@ -130,3 +130,12 @@ official API adapter.
 - [LinkedIn API access and OAuth products](https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access)
 - [LinkedIn Posts API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/posts-api)
 - [LinkedIn Comments API](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/comments-api)
+
+## Local readiness check
+
+Run `python plugins/linkedin-superagent-multiskills/scripts/linkedin_api.py status`
+to see which environment settings are present without printing their values
+or contacting LinkedIn. Verify identity separately with `whoami`. The adapter
+accepts `LINKEDIN_API_VERSION` as well as `LINKEDIN_VERSION`. When both are
+set, `LINKEDIN_API_VERSION` takes precedence. Local readiness cannot confirm
+product access or granted scopes.

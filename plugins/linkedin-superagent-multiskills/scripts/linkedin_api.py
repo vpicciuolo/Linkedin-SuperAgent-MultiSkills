@@ -19,7 +19,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 API_ROOT = "https://api.linkedin.com"
 TOKEN_ENV = "LINKEDIN_ACCESS_TOKEN"
 ACTOR_ENV = "LINKEDIN_ACTOR_URN"
@@ -128,6 +128,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=VERSION)
     sub = parser.add_subparsers(dest="command", required=True)
 
+    sub.add_parser("status", help="check environment settings locally without displaying values")
     sub.add_parser("whoami", help="read the authenticated OIDC userinfo response")
 
     publish = sub.add_parser("publish-text", help="publish an approved text post")
@@ -155,14 +156,17 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
-        if args.command == "whoami":
+        if args.command == "status":
+            result = {name: bool(os.environ.get(name, "").strip())
+                      for name in (TOKEN_ENV, ACTOR_ENV, VERSION_ENV, "LINKEDIN_API_VERSION")}
+        elif args.command == "whoami":
             token = require_environment(TOKEN_ENV)
             result = api_request("GET", "/v2/userinfo", token)
         else:
             require_confirmation(args.confirm)
             token = require_environment(TOKEN_ENV)
             actor = require_environment(ACTOR_ENV)
-            api_version = require_environment(VERSION_ENV)
+            api_version = os.environ.get("LINKEDIN_API_VERSION", "").strip() or require_environment(VERSION_ENV)
             if args.command == "publish-text":
                 payload = build_text_post(actor, read_text(args.input, args.text), args.visibility)
                 result = api_request("POST", "/rest/posts", token, api_version, payload)

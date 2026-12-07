@@ -1,33 +1,34 @@
 # LinkedIn strategy
 
+## Objective
+
+- Primary business outcome:
+- Measurement period:
+- Account or Page:
+
+## Audiences
+
+| Audience | Problem | What we can credibly help with | Proof available | Desired next step |
+|---|---|---|---|---|
+| | | | | |
+
 ## Positioning
 
-- Audience:
-- Problem space:
-- Point of view:
-- Proof:
-- Offer:
+- Clear promise:
+- Differentiation:
+- Important limitation:
+- Topics we will not claim:
 
 ## Content pillars
 
-Define 3-5 pillars. For each: audience need, proof available, useful formats,
-and topics to avoid.
+| Pillar | Reader value | Evidence sources | Formats | Frequency |
+|---|---|---|---|---|
+| | | | | |
 
-## Format mix
+## Operating plan
 
-- Text:
-- Document/carousel:
-- Image:
-- Video:
-- Newsletter/long form:
-
-## Cadence and capacity
-
-- Realistic publishing cadence:
-- Engagement time budget:
-- Review/approval owner:
-
-## Experiments
-
-Track one variable at a time with a hypothesis, date range, sample target, and
-decision rule.
+- Cadence and capacity:
+- Engagement and reply window:
+- Approval owner:
+- Voice and legal constraints:
+- Experiments and decision rules:

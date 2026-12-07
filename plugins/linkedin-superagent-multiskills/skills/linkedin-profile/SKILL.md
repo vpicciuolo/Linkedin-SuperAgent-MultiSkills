@@ -3,11 +3,17 @@ name: linkedin-profile
 description: Audit or rewrite a LinkedIn profile for positioning, trust, search clarity, and conversion. Use for headline, About, Experience, Featured, banner, top card, profile score, creator positioning, job search, founder, consultant, or executive profiles.
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   copyright: "VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD"
 ---
 
 # LinkedIn profile
+
+For an audience arriving from a founder post, read the post and follow the
+profile path to one relevant artifact. Record which visible line establishes
+who the founder serves and which Featured item supplies proof. Draft the
+smallest change that closes an observed gap. See the
+[profile decision table](../oyyo-linkedin/references/feed-distribution.md).
 
 Read `../../references/session-and-safety.md` and
 `../../references/profile-rubric.md`.

@@ -43,10 +43,10 @@ the web or the repo marketplace in supported local clients.
 
 ```text
 codex plugin marketplace add vpicciuolo/Linkedin-SuperAgent-MultiSkills
+codex plugin add linkedin-superagent-multiskills@oyyo-one-open-source
 ```
 
-Restart the client, open the Plugins Directory, choose `OYYO ONE Open Source`,
-and install `OYYO LinkedIn SuperAgent`.
+Restart the client and open `OYYO LinkedIn SuperAgent` in the Plugins Directory.
 
 ## Claude Code
 
@@ -72,8 +72,20 @@ local agent:
 python plugins/linkedin-superagent-multiskills/scripts/install_skills.py --target /path/to/agent/skills
 ```
 
-The installer does not guess private configuration paths and does not overwrite
-existing skills unless `--force` is supplied.
+The installer places `references/`, `templates/` and the runtime `scripts/`
+beside the target skills directory. It skips existing skill folders and reports
+differing shared files. Review any conflicts before using `--force`, which
+replaces matching skill folders and shared files. Keep a copy of local edits.
+
+Check the installation without signing in or connecting to LinkedIn.
+
+```bash
+python /path/to/agent/scripts/linkedin_skill_doctor.py
+```
+
+For a custom directory name, pass `--skills-dir /path/to/agent/custom-skills`.
+When starting from the release ZIP, extract it and run `python scripts/install_skills.py`
+from its top-level folder with the same `--target` option.
 
 ## Offline local AI
 

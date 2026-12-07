@@ -1,17 +1,24 @@
-# Story bank
+# LinkedIn story bank
 
-Each entry must be true and usable without violating confidentiality.
+## Verified stories
 
-## Entry template
+### Story title
 
-- Date captured:
-- People involved (public/anonymized/private):
-- Scene or situation:
-- Decision:
-- Tension or tradeoff:
-- Result:
-- What changed in my thinking:
-- Evidence I can share:
-- Audience that would care:
-- Possible formats:
-- Off-limits details:
+- Date or period:
+- Situation:
+- People or organizations that may be named:
+- Decision or action:
+- Result (verified only):
+- Lesson:
+- Evidence/source:
+- Exact phrases worth preserving:
+- Suitable audiences and topics:
+- Confidential or off-limits details:
+
+## Thin areas to interview
+
+-
+
+## Off limits
+
+-

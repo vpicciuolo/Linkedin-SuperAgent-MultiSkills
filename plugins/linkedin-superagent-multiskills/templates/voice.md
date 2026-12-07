@@ -1,33 +1,32 @@
-# Voice profile
+# LinkedIn voice profile
 
-Build this from the user's own writing. Quote short examples as evidence for
-each observation.
+## Evidence used
 
-## Voice snapshot
+- Approved writing samples:
+- Date reviewed:
 
-- Tone:
-- Sentence rhythm:
+## Stable patterns
+
+- Point of view:
+- Sentence and paragraph rhythm:
 - Typical openings:
-- Typical transitions:
-- Level of formality:
-- Humor:
-- Emoji use:
-- Preferred punctuation:
-- Words and phrases used naturally:
-- Words and phrases to avoid:
-
-## Structural habits
-
-- Paragraph length:
-- How stories are told:
-- How evidence is introduced:
+- How examples are explained:
 - How posts end:
+- Emoji and hashtag habits:
 
-## Approved samples
+## Preferred language
 
-Paste or link 3-10 examples written by the user.
+- Words and phrases used naturally:
+- Technical terms the audience understands:
 
-## Confidence and exceptions
+## Avoid
 
-Record which observations are strong, which are tentative, and any contexts
-where the voice changes.
+- Words the author would not use:
+- AI-writing patterns to remove:
+- Topics or stories that are off limits:
+
+## Before publishing
+
+- [ ] Facts and status are unchanged.
+- [ ] The draft sounds consistent with the evidence above.
+- [ ] No generic filler, staged emotion, or forced engagement prompt remains.

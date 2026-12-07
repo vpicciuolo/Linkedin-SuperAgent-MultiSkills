@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "linkedin-superagent-multiskills",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "OYYO ONE AI's free, open-source and portable LinkedIn multi-skill agent for offline, local, web, browser-assisted, and official API workflows.",
   "author": {
     "name": "Vincenzo Picciuolo, HRN Innovation Technologies Ltd",
@@ -29,7 +29,31 @@
   ],
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/oyyo-linkedin-setup/SKILL.md"
+      "onboardingSkill": "./skills/oyyo-linkedin-setup/SKILL.md",
+      "interface": {
+        "displayName": "OYYO LinkedIn SuperAgent",
+        "shortDescription": "LinkedIn content and analytics",
+        "longDescription": "Plan posts, turn GitHub projects into drafts, prepare Group discussions and compare organic reach. Review each live action with a local queue and explicit approvals.",
+        "developerName": "Vincenzo Picciuolo · HRN Innovation Technologies Ltd",
+        "category": "Productivity",
+        "capabilities": [
+          "Strategy",
+          "Writing",
+          "Live audits",
+          "Account management",
+          "Analytics",
+          "Worker queue"
+        ],
+        "websiteURL": "https://oyyo.one",
+        "defaultPrompt": [
+          "Set up my OYYO LinkedIn workspace.",
+          "Audit my current account and recent post times.",
+          "Turn this idea into a LinkedIn post in my voice."
+        ],
+        "brandColor": "#6D5EF7",
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/logo.svg"
+      }
     }
   }
 }

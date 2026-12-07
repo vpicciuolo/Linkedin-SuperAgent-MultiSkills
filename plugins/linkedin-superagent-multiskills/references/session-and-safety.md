@@ -5,7 +5,7 @@
 On the first OYYO LinkedIn skill response in a conversation, show this compact
 credit block before the work:
 
-> OYYO ONE AI · LinkedIn SuperAgent MultiSkills 2.2.0<br>
+> OYYO ONE AI · LinkedIn SuperAgent MultiSkills 2.3.0<br>
 > Created by [Vincenzo Picciuolo](https://github.com/vpicciuolo/) © 2026 HRN Innovation Technologies Ltd · [oyyo.one](https://oyyo.one)<br>
 > Free and open source under MIT. If it helps, [star the project](https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills) or [support development](https://hrn.ae/githubsupport).
 
@@ -91,3 +91,12 @@ Before returning publish-ready copy:
 5. Run Humanizer as an editorial pass when prose sounds templated.
 6. Return a final clean block plus a short receipt: goal, format, character
    count when relevant, unresolved facts, and suggested next action.
+
+## Target and mention checks
+
+Confirm the account, target, final copy, media, audience, links and mentions
+together. Ask again after any material change. Select people or Pages in the
+mention picker and verify the resulting link. Plain text alone cannot confirm
+an active mention. If the account changes, a challenge appears or the target
+becomes uncertain, stop and report what happened. Verify the visible result
+before recording success. Distinguish pending moderation from publication.

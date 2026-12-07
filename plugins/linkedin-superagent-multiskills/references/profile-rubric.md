@@ -20,3 +20,26 @@ rather than zero. Normalize the final score over reviewed points.
 
 Return the score, evidence for every deduction, the three highest-impact fixes,
 and rewrites only for sections the user asked to change.
+
+## Company Page reviews
+
+For a Page, use the following weights in place of the member rubric. Score only the areas you can verify.
+
+| Area | Points | Evidence of strength |
+|---|---:|---|
+| Top card and positioning | 20 | The headline or tagline identifies audience, work, and credible differentiation in plain language. Photo, banner, location, and current role support the same position. |
+| About or Overview | 20 | Clear first lines, specific problem, credible approach, proof, appropriate keywords, boundaries, and one useful next step. |
+| Experience or Page details | 20 | Current roles and offerings are understandable; responsibilities are separated from verified outcomes; dates and organizations are consistent. |
+| Featured and conversion path | 15 | Best proof, product, article, demonstration, or contact path is easy to find and current. |
+| Trust and completeness | 15 | Accurate identity, URL, contact details, skills, recommendations, specialties, and visual consistency; no stale or conflicting claims. |
+| Search clarity | 10 | Natural use of terms the intended audience would search; no keyword stuffing or irrelevant industry labels. |
+
+## Review method
+
+1. Capture the current text and visible state before proposing edits.
+2. Separate factual gaps from writing problems.
+3. Rank changes by impact: discoverability, trust, relevance, then polish.
+4. Provide copy-ready replacements only for verified facts.
+5. Recheck mobile truncation, active links, selected organization names, and industry/category fields after editing.
+
+A high score is not a guarantee of reach or leads. It means the reviewed profile communicates its verified position clearly.

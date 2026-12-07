@@ -11,7 +11,7 @@ import io
 import os
 import sys
 import unittest
-from contextlib import redirect_stderr
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest.mock import patch
 
@@ -42,6 +42,15 @@ class PayloadTests(unittest.TestCase):
 
 
 class SafetyTests(unittest.TestCase):
+    def test_status_is_local_and_redacts_environment(self):
+        stream = io.StringIO()
+        with patch.dict(os.environ, {"LINKEDIN_ACCESS_TOKEN": "private-value"}, clear=True), \
+                patch.object(linkedin_api, "api_request") as request, redirect_stdout(stream):
+            self.assertEqual(linkedin_api.main(["status"]), 0)
+        request.assert_not_called()
+        self.assertIn('"LINKEDIN_ACCESS_TOKEN": true', stream.getvalue())
+        self.assertNotIn("private-value", stream.getvalue())
+
     def test_live_write_requires_confirmation_before_environment(self) -> None:
         with patch.dict(os.environ, {}, clear=True), patch.object(
             linkedin_api, "require_confirmation", wraps=linkedin_api.require_confirmation

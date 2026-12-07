@@ -64,4 +64,15 @@ linkedin-story-bank, linkedin-strategy, linkedin-content-plan,
 linkedin-research, linkedin-hook-lab, linkedin-post-writer,
 linkedin-carousel, linkedin-newsletter, linkedin-repurposer, linkedin-comment,
 linkedin-reply, linkedin-dm, linkedin-profile, linkedin-analytics,
-linkedin-campaign, linkedin-employee-advocacy, and humanizer.
+linkedin-campaign, linkedin-employee-advocacy, linkedin-groups,
+github-to-linkedin, and humanizer.
+
+For a Group contribution, read its rules and distinguish moderator review
+from visible publication. For a repository post, verify the author's role and
+the code behind each claim. Keep private details out of public drafts.
+
+For reach comparisons, use observations from the same account, surface and
+post age. Estimate external impressions by multiplying impressions by the
+out-of-network percentage divided by 100. Keep unique reach separate. If
+the host lacks Python, apply the embedded comparison rules to a supplied table.
+Resolve file references by looking up the matching embedded section.

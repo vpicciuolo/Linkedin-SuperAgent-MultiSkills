@@ -33,3 +33,18 @@ deliver.
 
 Generate three genuinely different candidates, identify the promise each one
 makes, and reject any candidate whose promise is not fulfilled by the body.
+
+## Engineering examples
+
+Try a rejected option and explain the trade-off, or describe a boring but
+important choice about permissions, migration or failure handling.
+
+## Quality test
+
+- Does the first line name a real subject, tension, or consequence?
+- Can every implied claim be supported?
+- Does the body answer the curiosity created?
+- Would the opening still work without emojis, capitalization, or hype?
+- Is it distinct from the user's recent posts?
+
+Reject fake confessions, unsupported numbers, “nobody is talking about,” “this changes everything,” engagement bait, and a question whose only possible answer is agreement.

@@ -3,11 +3,18 @@ name: linkedin-campaign
 description: Plan a coordinated LinkedIn launch, event, hiring, report, webinar, product, or thought-leadership campaign. Use when multiple posts and formats must work together over time with owners, assets, and measurement.
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   copyright: "VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD"
 ---
 
 # LinkedIn campaign
+
+For an organic discovery campaign, use
+[the distribution guide](../oyyo-linkedin/references/feed-distribution.md)
+to specify one audience, one treatment, a matched baseline, the observation
+age and a decision rule. Make the founder post useful by itself. Give the
+Page, public conversation and Featured proof a distinct purpose when used.
+Define website and investor outcomes separately from feed engagement.
 
 Read `../../references/session-and-safety.md` and
 `../../references/content-system.md`.

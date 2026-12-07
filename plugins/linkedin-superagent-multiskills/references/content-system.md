@@ -33,7 +33,7 @@ Every deliverable should have:
 - Do not copy another creator's phrasing, structure, or personal story.
 - Avoid engagement bait, manufactured controversy, and claims that everyone is
   doing something wrong.
-- Use hashtags only when they aid categorization. Do not add a wall of them.
+- Use hashtags only when they aid categorization. Start with zero to three focused tags.
 - Put an external link where the user prefers. Do not claim that links are
   always suppressed without account-specific evidence.
 
@@ -54,3 +54,16 @@ Useful normalized metrics include:
 - lead rate = qualified leads / impressions, when the goal is pipeline.
 
 Report missing denominators and tiny samples instead of forcing a ranking.
+
+## Evidence and claims
+
+- Current events, regulations, product claims, market figures, and research findings require current primary sources.
+- Customer results, revenue, adoption, partnerships, investor interest, performance, and comparative superiority require direct evidence.
+- Label inference as inference. Do not turn correlation into causation.
+- Do not promise reach, virality, returns, or guaranteed outcomes.
+
+## Workflow states
+
+Keep these distinct: brief → researched → drafted → reviewed → approved → published → verified → measured.
+
+Drafting never authorizes publishing. Published content must have an exact action receipt.

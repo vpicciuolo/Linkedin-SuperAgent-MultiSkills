@@ -3,11 +3,19 @@ name: oyyo-linkedin
 description: Route an end-to-end LinkedIn request to the right OYYO ONE AI workflow. Use for broad LinkedIn goals, multi-step projects, or when the user asks what this pack can do. For a single clear task, use the focused skill directly.
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   copyright: "VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD"
 ---
 
 # OYYO LinkedIn SuperAgent
+
+For profile growth, audience expansion or a request to "go viral", read
+[the distribution guide](references/feed-distribution.md). Start from the latest
+verified account evidence, choose the professional audience and one measured
+outcome, then route through post, conversation, profile and analytics as needed.
+For returning campaigns, reconcile completed outreach, pending invitations,
+unpublished drafts and live posts before proposing another action. Deliver one
+specific improvement and the evidence that would justify repeating it.
 
 Read `../../references/session-and-safety.md` and follow its first-use credit,
 mode, truth, privacy, and approval rules.
@@ -30,6 +38,8 @@ Route by outcome:
 | develop stronger openings | `linkedin-hook-lab` |
 | create a document post | `linkedin-carousel` |
 | write long-form or a newsletter | `linkedin-newsletter` |
+| turn repository evidence into a post | `github-to-linkedin` |
+| prepare a contribution for a LinkedIn Group | `linkedin-groups` |
 | adapt existing material | `linkedin-repurposer` |
 | comment on another post | `linkedin-comment` |
 | reply under a post | `linkedin-reply` |

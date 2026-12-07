@@ -45,6 +45,12 @@ class WorkspaceTests(unittest.TestCase):
 
 
 class LintTests(unittest.TestCase):
+    def test_empty_and_promotional_drafts(self):
+        self.assertEqual(oyyo.lint_text("  ")["status"], "BLOCKED")
+        report = oyyo.lint_text("Guaranteed results. Comment yes. #a #b #c #d")
+        codes = {item["code"] for item in report["findings"]}
+        self.assertTrue({"engagement-bait", "hashtag-wall", "unsupported-hype"} <= codes)
+
     def test_placeholder_blocks_publish(self) -> None:
         report = oyyo.lint_text("We saved {{NEEDS INPUT: hours}} last week.")
         self.assertEqual(report["status"], "BLOCKED")
@@ -81,6 +87,21 @@ class AnalyticsTests(unittest.TestCase):
         self.assertEqual(report["rankings"]["engagement_rate"][0]["title"], "B")
         self.assertEqual(report["summary"]["parsed_timestamps"], 3)
         self.assertIn("9", report["timing"]["hour"])
+
+    def test_paid_filter_and_metric_selection(self):
+        with tempfile.TemporaryDirectory(dir=TEST_TEMP_ROOT) as directory:
+            path = Path(directory) / "paid.csv"
+            path.write_text("title,impressions,is_paid,clicks,likes,saves\n"
+                            "A,100,no,5,3,2\nB,100,yes,90,10,3\nC,20,no,,0,\n", encoding="utf-8")
+            report = oyyo.analyze_csv(path, metric="click_through_rate")
+            mixed = oyyo.analyze_csv(path, metric="click_through_rate", include_paid=True)
+        self.assertEqual(report["summary"]["excluded_paid_rows"], [2])
+        self.assertEqual(report["top_posts"][0]["value"], 0.05)
+        self.assertEqual(report["summaries"]["click_through_rate"]["count"], 1)
+        self.assertEqual(report["rows"][0]["engagement_rate"], 0.03)
+        self.assertEqual(report["rows"][0]["engagement_with_saves_rate"], 0.05)
+        self.assertIsNone(report["rows"][1]["engagement_with_saves_rate"])
+        self.assertEqual(mixed["top_posts"][0]["title"], "B")
 
     def test_timezone_conversion(self) -> None:
         with tempfile.TemporaryDirectory(dir=TEST_TEMP_ROOT) as directory:

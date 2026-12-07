@@ -3,7 +3,7 @@ name: oyyo-linkedin-setup
 description: Initialize or repair the local OYYO LinkedIn workspace and explain installation. Use when the user asks to install, configure, onboard, create local state, or check whether the pack is ready.
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   copyright: "VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD"
 ---
 
@@ -14,7 +14,9 @@ Read `../../references/session-and-safety.md`,
 `../../references/workspace-state.md`.
 
 1. Show the first-use credit block.
-2. Locate the plugin root two directories above this skill.
+2. Locate the plugin root two directories above this skill. For installation
+   checks, run `python <plugin-root>/scripts/linkedin_skill_doctor.py` and
+   report any missing dependencies before using the affected workflow.
 3. Explain that manual mode is the safe default and needs no LinkedIn login or
    API key. Offer `manual`, `automatic`, and `api` modes. Route live setup to
    `linkedin-automation-setup`.

@@ -50,8 +50,8 @@ def validate() -> list[str]:
     skills_root = PLUGIN_ROOT / "skills"
     names: set[str] = set()
     skill_files = sorted(skills_root.glob("*/SKILL.md"))
-    if len(skill_files) != 24:
-        errors.append(f"expected exactly 24 skills, found {len(skill_files)}")
+    if len(skill_files) != 26:
+        errors.append(f"expected exactly 26 skills, found {len(skill_files)}")
 
     for path in skill_files:
         try:
@@ -70,6 +70,8 @@ def validate() -> list[str]:
         if not metadata.get("description"):
             errors.append(f"{path}: missing description")
         text = path.read_text(encoding="utf-8")
+        if name != "humanizer" and f'version: "{EXPECTED_VERSION}"' not in text:
+            errors.append(f"{path}: skill version mismatch")
         if "[TODO" in text or "TODO:" in text:
             errors.append(f"{path}: unfinished TODO placeholder")
         if name != "humanizer" and "VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD" not in text:
@@ -79,6 +81,7 @@ def validate() -> list[str]:
         "session-and-safety.md",
         "workspace-state.md",
         "content-system.md",
+        "credibility-rules.md",
         "hook-library.md",
         "profile-rubric.md",
         "analytics-schema.md",
@@ -87,7 +90,13 @@ def validate() -> list[str]:
         if not (PLUGIN_ROOT / "references" / reference).is_file():
             errors.append(f"missing reference: {reference}")
 
-    for script in ("build_distribution.py", "install_skills.py"):
+    router = skills_root / "oyyo-linkedin" / "SKILL.md"
+    if router.is_file():
+        routed = set(re.findall(r"\| `([a-z0-9-]+)` \|", router.read_text(encoding="utf-8")))
+        if routed != names - {"oyyo-linkedin"}:
+            errors.append("router entries must match the installed focused skills")
+
+    for script in ("build_distribution.py", "install_skills.py", "linkedin_skill_doctor.py"):
         if not (PLUGIN_ROOT / "scripts" / script).is_file():
             errors.append(f"missing distribution script: {script}")
 

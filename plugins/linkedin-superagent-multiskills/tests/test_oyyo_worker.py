@@ -23,6 +23,13 @@ SPEC.loader.exec_module(worker)
 
 
 class ModeTests(unittest.TestCase):
+    def test_root_option_selects_project_workspace(self):
+        with tempfile.TemporaryDirectory() as directory:
+            from unittest.mock import patch
+            with patch.object(worker, "print_result"):
+                self.assertEqual(worker.main(["mode", "set", "manual", "--root", directory]), 0)
+            self.assertTrue((Path(directory) / ".oyyo-linkedin" / "automation.json").is_file())
+
     def test_default_is_manual_read(self) -> None:
         with tempfile.TemporaryDirectory(dir=TEST_TEMP_ROOT) as directory:
             config = worker.load_config(Path(directory))

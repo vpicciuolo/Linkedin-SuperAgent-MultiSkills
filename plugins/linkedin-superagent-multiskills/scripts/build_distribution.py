@@ -21,11 +21,18 @@ REFERENCE_ORDER = (
     "automation-modes.md",
     "workspace-state.md",
     "content-system.md",
+    "credibility-rules.md",
     "hook-library.md",
     "profile-rubric.md",
     "analytics-schema.md",
 )
-EXCLUDED_PARTS = {"__pycache__", ".pytest_cache", ".tmp"}
+SKILL_RESOURCES = (
+    "oyyo-linkedin/references/feed-distribution.md",
+    "linkedin-analytics/references/reach-comparison.md",
+    "linkedin-analytics/assets/reach-observations.csv",
+)
+NOTICES = ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md")
+EXCLUDED_PARTS = {"__pycache__", ".pytest_cache", ".tmp", ".oyyo-linkedin", ".git", "node_modules"}
 
 
 def portable_bundle() -> str:
@@ -49,14 +56,30 @@ def portable_bundle() -> str:
         path = references / name
         parts.extend((f"\n\n## Reference: {name}\n\n", path.read_text(encoding="utf-8").strip()))
 
+    anchors = {name: Path(name).stem for name in SKILL_RESOURCES}
+    for name in SKILL_RESOURCES:
+        parts.append(f'\n\n<a id="{anchors[name]}"></a>')
+        content = (PLUGIN_ROOT / "skills" / name).read_text(encoding="utf-8").strip()
+        if name.endswith(".csv"):
+            content = f"```csv\n{content}\n```"
+        parts.extend((f"\n\n## Reference: {name}\n\n", content))
+
     parts.append("\n\n# Embedded skills\n")
     for skill_file in sorted((PLUGIN_ROOT / "skills").glob("*/SKILL.md")):
+        content = skill_file.read_text(encoding="utf-8").strip()
+        for name, anchor in anchors.items():
+            relative = name.split("/", 1)[1] if name.startswith(skill_file.parent.name + "/") else "../" + name
+            content = content.replace(f"]({relative})", f"](#{anchor})")
         parts.extend(
             (
                 f"\n\n## Skill file: {skill_file.parent.name}/SKILL.md\n\n",
-                skill_file.read_text(encoding="utf-8").strip(),
+                content,
             )
         )
+    parts.append("\n\n# License notices\n")
+    for path in [REPO_ROOT / "LICENSE", *sorted((PLUGIN_ROOT / "skills").glob("*/LICENSE"))]:
+        label = "OYYO" if path.parent == REPO_ROOT else path.parent.name
+        parts.extend((f"\n\n## {label}\n\n", path.read_text(encoding="utf-8").strip()))
     return "".join(parts) + "\n"
 
 
@@ -64,9 +87,30 @@ def should_package(path: Path) -> bool:
     relative = path.relative_to(PLUGIN_ROOT)
     if any(part in EXCLUDED_PARTS for part in relative.parts):
         return False
-    if path.suffix in {".pyc", ".pyo"}:
+    if path.is_symlink() or not path.is_file() or ".backup" in str(relative):
         return False
-    return path.is_file()
+    if len(relative.parts) == 1:
+        return relative.name == "plugin.json"
+    folder = relative.parts[0]
+    if folder in {".codex-plugin", ".claude-plugin"}:
+        return relative.name == "plugin.json"
+    if folder == "skills":
+        return (relative.name in {"SKILL.md", "LICENSE", "openai.yaml"}
+                or Path(*relative.parts[1:]).as_posix() in SKILL_RESOURCES
+                or relative.as_posix() == "skills/linkedin-analytics/scripts/reach.py")
+    if folder == "references":
+        return relative.name in REFERENCE_ORDER
+    if folder == "templates":
+        return relative.name in {
+            "account-snapshot.json", "automation.json", "calendar.md", "content-log.csv",
+            "evidence-ledger.csv", "profile.md", "story-bank.md", "strategy.md", "voice.md",
+        }
+    if folder == "assets":
+        return relative.name in {"icon.svg", "logo.svg"}
+    return folder == "scripts" and relative.name in {
+        "install_skills.py", "linkedin_api.py", "linkedin_skill_doctor.py",
+        "oyyo_linkedin.py", "oyyo_worker.py",
+    }
 
 
 def build(output: Path) -> dict[str, str]:
@@ -78,10 +122,15 @@ def build(output: Path) -> dict[str, str]:
 
     zip_path = output / f"linkedin-superagent-multiskills-{VERSION}.zip"
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
-        for path in sorted(PLUGIN_ROOT.rglob("*")):
-            if should_package(path):
-                relative = path.relative_to(PLUGIN_ROOT)
-                archive.write(path, Path(PLUGIN_ROOT.name) / relative)
+        files = {path.relative_to(PLUGIN_ROOT).as_posix(): path
+                 for path in PLUGIN_ROOT.rglob("*") if should_package(path)}
+        files.update({name: REPO_ROOT / name for name in NOTICES})
+        for name, path in sorted(files.items()):
+            # Stable timestamps, separators and permissions across Windows and Linux.
+            info = zipfile.ZipInfo(f"{PLUGIN_ROOT.name}/{name}")
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
     return {
         "portable_source": str(PORTABLE_COMMITTED),
         "portable": str(portable_path),

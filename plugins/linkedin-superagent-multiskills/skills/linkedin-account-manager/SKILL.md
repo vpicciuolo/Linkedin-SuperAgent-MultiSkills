@@ -3,11 +3,17 @@ name: linkedin-account-manager
 description: Review, prepare, and manage approved changes across a LinkedIn member profile or company page. Use for headline, About, Experience, Featured, skills, page details, content, comments, inbox, connections, and account housekeeping.
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   copyright: "VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD"
 ---
 
 # Manage a LinkedIn account
+
+For a founder growth review, connect the post people discover with the actual
+headline and Featured destination a first-time visitor sees. Test one concrete
+reader journey. Check available member, Page and website attribution before
+proposing a change. Reconcile pending and completed outreach in the campaign
+history. Use the [profile decision table](../oyyo-linkedin/references/feed-distribution.md).
 
 Read `../../references/session-and-safety.md`,
 `../../references/automation-modes.md`, and

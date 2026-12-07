@@ -1,4 +1,4 @@
-Linkedin-SuperAgent-MultiSkills 2.2.0
+Linkedin-SuperAgent-MultiSkills 2.3.0
 Part of OYYO ONE AI
 
 VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD
@@ -8,5 +8,5 @@ https://oyyo.one
 
 Free and open source under the MIT License.
 
-This distribution includes an MIT-licensed Humanizer skill. See
-THIRD_PARTY_NOTICES.md for its copyright and license notice.
+This distribution includes Humanizer and an adaptation of GitHub to LinkedIn.
+See THIRD_PARTY_NOTICES.md for their copyright and MIT license notices.

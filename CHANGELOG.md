@@ -2,6 +2,15 @@
 
 All notable changes follow Semantic Versioning.
 
+## 2.3.0 - 2026-12-07
+
+- Added LinkedIn Groups and GitHub-to-LinkedIn workflows, bringing the pack to 26 skills.
+- Added a feed distribution guide, a blank observation CSV and a tool for comparing organic member posts at the same age.
+- Updated ten workflows to connect post planning, comments, replies, profile visits, analytics and prior action receipts.
+- Updated workspace templates, draft checks, CSV analysis and the local API readiness check.
+- Fixed UTC conversion on Windows machines without an installed time zone database.
+- Included shared dependencies in offline installs, added a dependency checker and embedded the new guides and license notices in the portable agent.
+
 ## 2.2.0 - 2026-10-12
 
 - Removed logo artwork and image badges from the README and aligned its

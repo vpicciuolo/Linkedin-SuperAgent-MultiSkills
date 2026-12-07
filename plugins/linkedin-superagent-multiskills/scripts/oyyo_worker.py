@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 COPYRIGHT = "VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD"
 PROJECT_URL = "https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills"
 SUPPORT_URL = "https://hrn.ae/githubsupport"
@@ -318,6 +318,8 @@ def doctor(root: Path) -> dict[str, Any]:
         token_name = api.get("token_environment_variable", "LINKEDIN_ACCESS_TOKEN")
         actor_name = api.get("actor_urn_environment_variable", "LINKEDIN_ACTOR_URN")
         version_name = api.get("version_environment_variable", "LINKEDIN_VERSION")
+        if version_name == "LINKEDIN_VERSION" and os.environ.get("LINKEDIN_API_VERSION", "").strip():
+            version_name = "LINKEDIN_API_VERSION"
         checks.extend(
             (
                 {"name": token_name, "ok": bool(os.environ.get(token_name)), "detail": "set" if os.environ.get(token_name) else "missing"},
@@ -360,7 +362,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     mode = sub.add_parser("mode", help="show or set the operating mode")
     mode_sub = mode.add_subparsers(dest="mode_command", required=True)
-    mode_sub.add_parser("show")
+    show = mode_sub.add_parser("show")
     mode_set = mode_sub.add_parser("set")
     mode_set.add_argument("mode", choices=MODES)
     mode_set.add_argument("--scope", choices=SCOPES, default="read")
@@ -373,7 +375,9 @@ def build_parser() -> argparse.ArgumentParser:
         help="record a granted OAuth scope; repeat for multiple scopes",
     )
 
-    sub.add_parser("doctor", help="check the configured mode without exposing secrets")
+    check = sub.add_parser("doctor", help="check the configured mode without exposing secrets")
+    for command in (show, mode_set, check):
+        command.add_argument("--root", type=Path, help="project directory containing .oyyo-linkedin")
 
     action = sub.add_parser("action", help="manage the local action queue")
     action_sub = action.add_subparsers(dest="action_command", required=True)
@@ -399,6 +403,10 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if getattr(args, "root", None):
+        if args.workspace:
+            raise SystemExit("choose either --workspace or --root")
+        args.workspace = args.root / ".oyyo-linkedin"
     root = workspace_path(args.workspace)
     try:
         if args.command == "mode":

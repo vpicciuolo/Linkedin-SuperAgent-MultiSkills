@@ -13,8 +13,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills/releases/tag/v2.2.0"><img src="https://img.shields.io/badge/release-v2.2.0-00c853?style=for-the-badge" alt="Release v2.2.0"></a>
-  <img src="https://img.shields.io/badge/agent_skills-24-7c3aed?style=for-the-badge" alt="24 agent skills">
+  <a href="https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills/releases/tag/v2.3.0"><img src="https://img.shields.io/badge/release-v2.3.0-00c853?style=for-the-badge" alt="Release v2.3.0"></a>
+  <img src="https://img.shields.io/badge/agent_skills-26-7c3aed?style=for-the-badge" alt="26 agent skills">
   <img src="https://img.shields.io/badge/modes-manual%20%7C%20automatic%20%7C%20API-0ea5e9?style=for-the-badge" alt="Manual, automatic and API modes">
   <img src="https://img.shields.io/badge/runtime-offline%20%2B%20online-2563eb?style=for-the-badge" alt="Offline and online">
   <img src="https://img.shields.io/badge/dependencies-Python%20stdlib%20only-111827?style=for-the-badge" alt="Python standard library only">
@@ -24,7 +24,7 @@
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/START-30%20second%20setup-0ea5e9?style=for-the-badge" alt="Quick start"></a>
   <a href="#examples"><img src="https://img.shields.io/badge/SEE-Practical%20examples-7c3aed?style=for-the-badge" alt="Practical examples"></a>
-  <a href="#skills"><img src="https://img.shields.io/badge/EXPLORE-24%20skills-2563eb?style=for-the-badge" alt="Explore all skills"></a>
+  <a href="#skills"><img src="https://img.shields.io/badge/EXPLORE-26%20skills-2563eb?style=for-the-badge" alt="Explore all skills"></a>
   <a href="portable/OYYO_LINKEDIN_SUPERAGENT.md"><img src="https://img.shields.io/badge/DOWNLOAD-Portable%20agent-059669?style=for-the-badge" alt="Download portable agent"></a>
   <a href="docs/INSTALL_EVERYWHERE.md"><img src="https://img.shields.io/badge/INSTALL-Use%20everywhere-d97706?style=for-the-badge" alt="Install everywhere"></a>
   <a href="https://hrn.ae/githubsupport"><img src="https://img.shields.io/badge/SUPPORT-Open%20source-635bff?style=for-the-badge" alt="Support open source development"></a>
@@ -34,7 +34,7 @@
 
 ## Navigation
 
-[Quick start](#quick-start) · [Problems solved](#problems-solved) · [Examples](#examples) · [Why use it](#why-use-it) · [How it works](#how-it-works) · [24 skills](#skills) · [Install everywhere](#install-everywhere) · [Operating modes](#operating-modes) · [Local worker](#local-worker) · [Safety](#safety) · [Support](#support)
+[Quick start](#quick-start) · [Problems solved](#problems-solved) · [Examples](#examples) · [Why use it](#why-use-it) · [How it works](#how-it-works) · [26 skills](#skills) · [Install everywhere](#install-everywhere) · [Operating modes](#operating-modes) · [Local worker](#local-worker) · [Safety](#safety) · [Support](#support)
 
 > [!IMPORTANT]
 > This repository is a free, open-source component of [OYYO ONE AI](https://oyyo.one). It is separate from the proprietary OYYO platform and is not affiliated with or endorsed by LinkedIn.
@@ -61,19 +61,21 @@ Manual mode needs no LinkedIn login, API key or additional software.
 
 ### Install it as an agent plugin
 
-```text
-/plugin marketplace add /absolute/path/to/Linkedin-SuperAgent-MultiSkills
-/plugin install linkedin-superagent-multiskills@oyyo-one
+Run these commands in a terminal with Codex installed.
+
+```bash
+codex plugin marketplace add vpicciuolo/Linkedin-SuperAgent-MultiSkills
+codex plugin add linkedin-superagent-multiskills@oyyo-one-open-source
 ```
 
-Use the same local marketplace commands in Codex or Claude Code. See [Install Everywhere](docs/INSTALL_EVERYWHERE.md) for web AI, local models, Agent Skills clients and hosted environments.
+See [Install Everywhere](docs/INSTALL_EVERYWHERE.md) for web AI, local models, Agent Skills clients and hosted environments.
 
 ### Download a release
 
-The [v2.2.0 release](https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills/releases/tag/v2.2.0) includes:
+The [v2.3.0 release](https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills/releases/tag/v2.3.0) includes:
 
-- `linkedin-superagent-multiskills-2.2.0.zip` for plugin-aware AI workspaces;
-- `OYYO-LinkedIn-SuperAgent-2.2.0-portable.md` for web and local AI tools.
+- [Download the plugin ZIP](https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills/releases/download/v2.3.0/linkedin-superagent-multiskills-2.3.0.zip) for plugin-aware workspaces.
+- [Download the portable Markdown agent](https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills/releases/download/v2.3.0/OYYO-LinkedIn-SuperAgent-2.3.0-portable.md) for web and local AI tools.
 
 ---
 
@@ -92,7 +94,7 @@ Most people do not need another isolated post generator. They need a system that
 | "I cannot tell what is working" | Analyzes LinkedIn exports, post times, formats, topics and normalized engagement | Evidence-based experiments for the next publishing cycle |
 | "Comments and messages consume too much time" | Drafts context-aware comments, replies and one-to-one messages | Faster engagement without canned spam |
 | "My team needs a consistent LinkedIn program" | Builds voluntary employee advocacy, campaign and company-page workflows | Shared standards with individual voices and approvals |
-| "My AI tool does not support this plugin format" | Ships as a plugin, 24 skills and a self-contained Markdown agent | The same workflows across local, desktop and web AI |
+| "My AI tool does not support this plugin format" | Ships as a plugin, 26 skills and a self-contained Markdown agent | The same workflows across local, desktop and web AI |
 | "I want automation without losing control" | Separates planning, approval, execution and receipts | Every consequential action remains visible and reviewable |
 
 The agent can work on one small request or maintain a complete LinkedIn operating system in `.oyyo-linkedin/`.
@@ -147,6 +149,21 @@ The local analytics tool reads common CSV columns, preserves missing values and 
 ```bash
 python plugins/linkedin-superagent-multiskills/scripts/oyyo_linkedin.py analytics linkedin-posts.csv --timezone Asia/Dubai
 ```
+
+Named time zones require an IANA time zone database. On systems without one, use `--timezone UTC` or omit the option to keep the supplied times.
+
+#### Compare reach outside your network
+
+Start with the [blank CSV](plugins/linkedin-superagent-multiskills/skills/linkedin-analytics/assets/reach-observations.csv).
+Enter one observation per row and replace `HANDLE` with the account identifier in the file.
+
+```bash
+python plugins/linkedin-superagent-multiskills/skills/linkedin-analytics/scripts/reach.py observations.csv --account HANDLE
+```
+
+The [comparison guide](plugins/linkedin-superagent-multiskills/skills/linkedin-analytics/references/reach-comparison.md) explains the default 72-hour window, exclusions and optional paired comparisons. For example, 2,000 impressions with a 30% out-of-network share give an estimated 600 external impressions. The same person may see a post more than once.
+
+Use `--snapshot` for posts of unknown age. See the [feed distribution guide](plugins/linkedin-superagent-multiskills/skills/oyyo-linkedin/references/feed-distribution.md) for ways to evaluate conversations and profile visits.
 
 ### Example 4: build a 30-day founder campaign
 
@@ -203,7 +220,7 @@ The project is designed for users who need more than generated text.
 
 | Typical prompt collection | LinkedIn SuperAgent MultiSkills |
 |---|---|
-| A separate prompt for every task | 24 focused skills with a shared router and state model |
+| A separate prompt for every task | 26 focused skills with a shared router and state model |
 | Drafting without memory | Voice, stories, strategy, evidence, calendar and analytics stay connected |
 | Generic content formulas | Audience, purpose, proof and user voice are checked before polish |
 | One AI provider or interface | Plugin, Agent Skills and portable Markdown distributions |
@@ -254,7 +271,7 @@ The skill decides what work is needed. The operating mode decides how current Li
 
 <a id="skills"></a>
 
-## 🧩 The 24 independent LinkedIn skills
+## 🧩 The 26 independent LinkedIn skills
 
 Each skill has one job, defined inputs, expected outputs and safety boundaries. Use a skill directly or let `oyyo-linkedin` route the request.
 
@@ -275,6 +292,8 @@ Each skill has one job, defined inputs, expected outputs and safety boundaries. 
 | `linkedin-post-writer` | Produces complete LinkedIn posts from verified material |
 | `linkedin-carousel` | Plans document posts with a page-by-page narrative and copy |
 | `linkedin-newsletter` | Structures and writes longer LinkedIn newsletter editions |
+| `github-to-linkedin` | Drafts a project post from verified code, tests and the author's contribution |
+| `linkedin-groups` | Checks Group rules, prepares contributions and distinguishes pending review from publication |
 | `linkedin-repurposer` | Rebuilds existing material into native LinkedIn formats |
 | `linkedin-comment` | Drafts useful top-level comments based on the source post |
 | `linkedin-reply` | Handles comment threads and follow-up replies with context |
@@ -299,7 +318,7 @@ Each skill has one job, defined inputs, expected outputs and safety boundaries. 
 | Claude Code | Local marketplace plugin | ✅ | Browser or API adapter when authorized |
 | Perplexity, Claude web, Gemini | Portable Markdown or compact instructions | ✅ for supplied material | Depends on the product's tools |
 | Ollama, LM Studio, Open WebUI, AnythingLLM | Portable Markdown knowledge file | ✅ | Requires a separate authorized online adapter |
-| Agent Skills-compatible clients | Install the 24 skill directories | ✅ | Depends on client tools |
+| Agent Skills-compatible clients | Install the 26 skill directories | ✅ | Depends on client tools |
 | OpenAI API hosted environments | Built plugin ZIP | Depends on environment | Depends on hosted tools and secrets |
 
 ### Standard ChatGPT and web AI
@@ -308,11 +327,11 @@ Use the complete [`OYYO_LINKEDIN_SUPERAGENT.md`](portable/OYYO_LINKEDIN_SUPERAGE
 
 ### Codex and Claude Code
 
-Clone the repository and add its local marketplace:
+For Codex, follow the [quick start](#quick-start). For Claude Code, clone the repository and add its local marketplace.
 
 ```text
 /plugin marketplace add /absolute/path/to/Linkedin-SuperAgent-MultiSkills
-/plugin install linkedin-superagent-multiskills@oyyo-one
+/plugin install linkedin-superagent-multiskills@oyyo-one-open-source
 ```
 
 ### Any Agent Skills client
@@ -321,7 +340,7 @@ Clone the repository and add its local marketplace:
 python plugins/linkedin-superagent-multiskills/scripts/install_skills.py --target /path/to/skills
 ```
 
-The installer preserves existing skill folders unless `--force` is supplied.
+The installer copies runtime scripts, references and templates beside the skills directory. Existing files are preserved by default. [Review the upgrade instructions](docs/INSTALL_EVERYWHERE.md#any-agent-skills-client) before using `--force`.
 
 ### Build the portable distributions
 
@@ -488,6 +507,7 @@ The package validates its manifests, skill metadata, portable distributions, off
 
 ```bash
 python plugins/linkedin-superagent-multiskills/scripts/validate_pack.py
+python plugins/linkedin-superagent-multiskills/scripts/linkedin_skill_doctor.py
 python -m unittest discover -s plugins/linkedin-superagent-multiskills/tests -v
 python plugins/linkedin-superagent-multiskills/scripts/build_distribution.py
 ```
@@ -496,13 +516,13 @@ Current validation baseline:
 
 | Check | Result |
 |---|---:|
-| Independent agent skills | 24 |
-| Automated repository tests | 21 passing |
-| Official plugin validation | Passing |
-| Official skill validation | 24 passing |
+| Independent agent skills | 26 |
+| Automated repository tests | 33 passing |
+| Codex marketplace installation | Passed |
+| Codex skill validation | 26 passing |
 | Runtime dependencies for local tools | Python standard library only |
 
-The project follows semantic versioning. See [CHANGELOG.md](CHANGELOG.md) and the [v2.2.0 release](https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills/releases/tag/v2.2.0).
+The project follows semantic versioning. See [CHANGELOG.md](CHANGELOG.md) and the [v2.3.0 release](https://github.com/vpicciuolo/Linkedin-SuperAgent-MultiSkills/releases/tag/v2.3.0).
 
 ---
 
@@ -554,7 +574,7 @@ Created as an open-source agent component of [OYYO ONE AI](https://oyyo.one).
 - Company: [HRN Innovation Technologies Ltd](https://hrn.ae)
 - Network: [HORNO](https://horno.net)
 - License: [MIT](LICENSE)
-- Humanizer: adapted from the MIT-licensed project by Elijah Meeks, with attribution in [Third-Party Notices](THIRD_PARTY_NOTICES.md)
+- [Third-Party Notices](THIRD_PARTY_NOTICES.md) covers Humanizer by Siqi Chen and GitHub to LinkedIn by Cipher.
 
 If the project helps your work:
 

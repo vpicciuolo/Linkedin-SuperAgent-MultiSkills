@@ -3,11 +3,17 @@ name: linkedin-live-audit
 description: Audit the current LinkedIn account, recent posts, publishing times, profile completeness, engagement, and unattended work. Use when the user asks what is happening now, what needs attention, when to post, or for a live account review.
 license: MIT
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   copyright: "VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD"
 ---
 
 # Audit current LinkedIn activity
+
+For discovery questions, inspect a published member post's owner analytics
+when available. Capture total impressions, Out of network %, post-attributed
+profile viewers and the observation age. Preserve unavailable fields. If only
+a public post is visible, review what a new reader can learn and label the
+reach baseline unknown. Use [the measurement schema](../linkedin-analytics/references/reach-comparison.md).
 
 Read `../../references/session-and-safety.md`,
 `../../references/automation-modes.md`,

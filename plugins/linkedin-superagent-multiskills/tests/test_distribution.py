@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib.util
 import sys
+import subprocess
 import tempfile
 import unittest
 import zipfile
@@ -29,6 +30,7 @@ def load_script(name: str):
 
 distribution = load_script("build_distribution.py")
 installer = load_script("install_skills.py")
+doctor = load_script("linkedin_skill_doctor.py")
 
 
 class DistributionTests(unittest.TestCase):
@@ -39,6 +41,32 @@ class DistributionTests(unittest.TestCase):
             self.assertIn(f"Skill file: {skill.parent.name}/SKILL.md", bundle)
         self.assertIn("VINCENZO PICCIUOLO (C) 2026 HRN INNOVATION TECHNOLOGIES LTD", bundle)
         self.assertIn("LinkedIn automation warning", bundle)
+
+    def test_embedded_references_and_licenses(self):
+        bundle = distribution.portable_bundle()
+        for name in distribution.SKILL_RESOURCES:
+            self.assertIn(f"## Reference: {name}", bundle)
+        self.assertIn("Copyright (c) 2026 Cipher (iamcipherdev)", bundle)
+        self.assertIn("Copyright (c) 2025 Siqi Chen", bundle)
+        self.assertIn("](#feed-distribution)", bundle)
+        self.assertNotIn("](../oyyo-linkedin/", bundle)
+
+    def test_release_zip_installs_offline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            result = distribution.build(root)
+            with zipfile.ZipFile(result["plugin_zip"]) as archive:
+                self.assertIsNone(archive.testzip())
+                self.assertFalse(any(".bak" in name or "__pycache__" in name for name in archive.namelist()))
+                archive.extractall(root)
+            plugin = root / distribution.PLUGIN_ROOT.name
+            target = root / "offline" / "skills"
+            subprocess.run([sys.executable, str(plugin / "scripts" / "install_skills.py"),
+                            "--target", str(target)], check=True, capture_output=True)
+            report = doctor.audit(target.parent)
+            self.assertEqual(report["missing"], [])
+            self.assertEqual(report["skill_files"], 26)
+            self.assertTrue((plugin / "LICENSE").is_file())
 
     def test_zip_has_one_plugin_root_and_manifest(self) -> None:
         with tempfile.TemporaryDirectory(dir=TEST_TEMP_ROOT) as directory:
@@ -53,13 +81,26 @@ class DistributionTests(unittest.TestCase):
 
 
 class InstallerTests(unittest.TestCase):
+    def test_preserves_custom_support_files_and_reports_missing_resources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory)
+            target = base / "skills"
+            installer.install(target)
+            voice = base / "templates" / "voice.md"
+            voice.write_text("local voice", encoding="utf-8")
+            result = installer.install(target)
+            self.assertEqual(voice.read_text(encoding="utf-8"), "local voice")
+            self.assertIn(str(Path("templates/voice.md")), result["conflicts"])
+            (target / "linkedin-analytics" / "scripts" / "reach.py").unlink()
+            self.assertTrue(doctor.audit(base)["missing"])
+
     def test_installs_and_preserves_existing_skills(self) -> None:
         with tempfile.TemporaryDirectory(dir=TEST_TEMP_ROOT) as directory:
             target = Path(directory) / "skills"
             first = installer.install(target)
             second = installer.install(target)
-        self.assertEqual(len(first["installed"]), 24)
-        self.assertEqual(len(second["skipped"]), 24)
+        self.assertEqual(len(first["installed"]), 26)
+        self.assertEqual(len(second["skipped"]), 26)
 
 
 if __name__ == "__main__":

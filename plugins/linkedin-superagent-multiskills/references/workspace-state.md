@@ -36,3 +36,8 @@ published_at,title_or_hook,format,pillar,goal,impressions,reactions,comments,rep
 
 The numeric performance fields may be blank. Do not turn blanks into zero
 unless the export explicitly reports zero.
+
+Keep approved observations under `analytics/`. Record the account, surface,
+source, timestamp with timezone and elapsed post age. For follow-up work,
+check the previous receipt and current thread first. Append a correction
+when a recorded outcome changes and retain the original receipt.
